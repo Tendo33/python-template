@@ -1,59 +1,40 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
-  <img alt="python-template" src="docs/assets/hero-light.svg" width="100%">
-</picture>
+<img src="docs/assets/hero.webp" alt="python-template" width="100%" />
 
-<br/>
+<br />
 
-<p><strong>面向工程实践的 Python 3.10+ 与 React 19 全栈项目模板：预置分层后端包、前端 Starter、静态检查、发版流水线与 AI 协作入口。</strong></p>
+<h3>面向工程实践的 Python 3.10+ 与 React 19 全栈项目模板，开箱即用分层包架构、质量门禁与派生自动化。</h3>
 
 <p>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.2.3-3776AB?style=flat-square&labelColor=18181B" alt="Version 0.2.3" /></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-27272A?style=flat-square&labelColor=18181B&logo=python&logoColor=E4E4E7" alt="Python 3.10+" /></a>
-  <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/Toolchain-uv%20%2B%20Ruff%20%2B%20mypy-27272A?style=flat-square&labelColor=18181B" alt="uv + Ruff + mypy" /></a>
-  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-27272A?style=flat-square&labelColor=18181B&logo=vite&logoColor=E4E4E7" alt="React 19 + Vite 8" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3F3F46?style=flat-square&labelColor=18181B" alt="MIT License" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.2.3-3B82F6?style=flat&labelColor=0D1117" alt="Version 0.2.3" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-1F2937?style=flat&labelColor=0D1117&logo=python&logoColor=E5E7EB" alt="Python 3.10+" /></a>
+  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-1F2937?style=flat&labelColor=0D1117&logo=vite&logoColor=E5E7EB" alt="React 19 + Vite 8" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1F2937?style=flat&labelColor=0D1117" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#核心能力">核心能力</a> &nbsp;&middot;&nbsp;
-  <a href="#快速开始">快速开始</a> &nbsp;&middot;&nbsp;
-  <a href="#架构设计">架构设计</a> &nbsp;&middot;&nbsp;
-  <a href="#派生指南">派生指南</a> &nbsp;&middot;&nbsp;
-  <a href="#参考手册">参考手册</a>
+  <a href="#核心亮点">核心亮点</a> &nbsp;·&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="#架构设计">架构设计</a> &nbsp;·&nbsp;
+  <a href="#派生指南">派生指南</a> &nbsp;·&nbsp;
+  <a href="#命令与脚本">命令与脚本</a>
 </p>
+
+<br />
+
+<img src="docs/assets/showcase.webp" alt="python-template Showcase" width="100%" />
 
 </div>
 
 ---
 
-## 核心能力
+## 核心亮点
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>01 · 分层 Python 包基线</h3>
-      <code>src/python_template/</code> 已按 <code>config</code>、<code>contracts</code>、<code>core</code>、<code>models</code>、<code>observability</code>、<code>utils</code> 划分清晰边界，内置 <code>pydantic-settings</code>、<code>loguru</code>、上下文管理与文件/JSON/日期工具，打包声明 <code>py.typed</code>。
-    </td>
-    <td width="50%" valign="top">
-      <h3>02 · 即用 React 19 前端 Starter</h3>
-      <code>frontend/</code> 基于 <code>pnpm</code>、React 19、TypeScript 5.9、Vite 8、Tailwind CSS v4 与 shadcn/ui 风格组件（含深浅色切换、OKLCH token 与 Vitest 测试初始化），无冗余业务代码。
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>03 · 全链路质量门禁与 CI</h3>
-      后端以 <code>uv</code> 管理依赖，配置 <code>ruff</code>（lint + format）、<code>mypy</code>、<code>pytest</code>（含覆盖率与异步标记）；GitHub Actions 覆盖 Python 3.10–3.13 矩阵与前端 lint / typecheck / build。
-    </td>
-    <td width="50%" valign="top">
-      <h3>04 · 派生与发版自动化脚本</h3>
-      <code>scripts/</code> 提供一键改包名、前后端版本号同步、<code>pre-commit</code> 初始化、<code>vulture</code> 死代码扫描与 tag 驱动的 Release Notes 生成（支持 OpenAI 摘要与确定性回退）。
-    </td>
-  </tr>
-</table>
+- **分层 Python 包基线** — `src/python_template/` 按 `config`、`contracts`、`core`、`models`、`observability`、`utils` 划分清晰边界，内置 `pydantic-settings`、`loguru`、上下文管理与文件 / JSON / 日期工具，打包声明 `py.typed`。
+- **即用 React 19 前端 Starter** — `frontend/` 基于 `pnpm`、React 19、TypeScript 5.9、Vite 8、Tailwind CSS v4 与 shadcn/ui 风格组件，内置深浅色切换、OKLCH token 与 Vitest 测试初始化，无冗余业务代码。
+- **全链路质量门禁与 CI** — 后端以 `uv` 管理依赖，配置 `ruff`（lint + format）、`mypy` 与 `pytest`（含覆盖率与异步标记）；GitHub Actions 覆盖 Python 3.10–3.13 矩阵与前端 lint / typecheck / build。
+- **派生与发版自动化脚本** — `scripts/` 提供一键改包名、前后端版本号同步、`pre-commit` 初始化、`vulture` 死代码扫描与 tag 驱动的 Release Notes 生成（支持 OpenAI 摘要与确定性回退）。
 
 ---
 
@@ -99,7 +80,7 @@ logger.info("service started")
 ## 架构设计
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#18181B', 'primaryTextColor': '#F4F4F5', 'primaryBorderColor': '#3F3F46', 'lineColor': '#71717A', 'secondaryColor': '#27272A', 'tertiaryColor': '#09090B', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#111827', 'primaryTextColor': '#F3F4F6', 'primaryBorderColor': '#374151', 'lineColor': '#6B7280', 'secondaryColor': '#1F2937', 'tertiaryColor': '#0D1117', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
 flowchart LR
     subgraph PY["src/python_template/"]
         CFG["config · pydantic-settings"]
@@ -125,8 +106,8 @@ flowchart LR
     SCR --> PY
     SCR --> FE
 
-    classDef surface fill:#18181B,stroke:#3F3F46,color:#F4F4F5,stroke-width:1.2px
-    classDef accent fill:#3776AB,stroke:#3776AB,color:#FFFFFF,stroke-width:1.2px
+    classDef surface fill:#111827,stroke:#374151,color:#F3F4F6,stroke-width:1.2px
+    classDef accent fill:#3B82F6,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.2px
     class CFG,MOD,OBS,UI,SCR,CI surface
     class CORE accent
 ```
@@ -144,7 +125,7 @@ flowchart LR
    python scripts/rename_package.py my_new_project
    ```
 
-   该脚本会重命名 `src/python_template/`，替换文本/配置/文档中的包名与项目名，并同步更新 `frontend/package.json` 的 `name` 与 `frontend/index.html` 的 `<title>`。
+   该脚本会重命名 `src/python_template/`，替换文本 / 配置 / 文档中的包名与项目名，并同步更新 `frontend/package.json` 的 `name` 与 `frontend/index.html` 的 `<title>`。
 
 2. **更新项目元信息与初始版本**
 
@@ -170,10 +151,45 @@ flowchart LR
 
 ---
 
-## 参考手册
+## 命令与脚本
+
+### 维护脚本参考
+
+| 脚本命令 | 用途 |
+| :--- | :--- |
+| `python scripts/rename_package.py --dry-run my_new_project` | 预览包名与项目名替换范围 |
+| `python scripts/rename_package.py my_new_project` | 执行 `src/` 重命名与前后端文本替换 |
+| `python scripts/update_version.py 0.2.3` | 同步更新后端与前端版本号 |
+| `python scripts/setup_pre_commit.py --all` | 安装、更新并校验 pre-commit hooks |
+| `python scripts/run_vulture.py --min-confidence 80` | 扫描疑似未使用的 Python 代码 |
+| `python scripts/generate_release_notes.py --tag v0.2.3 --output .github/release-notes.md` | 生成 Release Notes（无 `OPENAI_API_KEY` 时确定性回退） |
+
+### 全量本地验证
+
+与 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 对齐的完整检查命令：
+
+```bash
+# 后端检查
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uv run mypy src
+uv run pytest
+
+# 前端检查
+pnpm --prefix frontend lint
+pnpm --prefix frontend typecheck
+pnpm --prefix frontend test
+pnpm --prefix frontend build
+```
+
+---
+
+## 附录
 
 <details>
-<summary><strong>项目目录结构（Project Structure）</strong></summary>
+<summary><strong>项目目录结构与默认环境变量</strong></summary>
+
+### 目录结构
 
 ```text
 python-template/
@@ -198,26 +214,7 @@ python-template/
 └── .env.example                  # 默认环境变量模板
 ```
 
-</details>
-
-<details>
-<summary><strong>维护脚本参考（Scripts Reference）</strong></summary>
-
-| 脚本命令 | 用途 |
-| :--- | :--- |
-| `python scripts/rename_package.py --dry-run my_new_project` | 预览包名与项目名替换范围 |
-| `python scripts/rename_package.py my_new_project` | 执行 `src/` 重命名与前后端文本替换 |
-| `python scripts/update_version.py 0.2.3` | 同步更新后端与前端版本号 |
-| `python scripts/setup_pre_commit.py --all` | 安装、更新并校验 pre-commit hooks |
-| `python scripts/run_vulture.py --min-confidence 80` | 扫描疑似未使用的 Python 代码 |
-| `python scripts/generate_release_notes.py --tag v0.2.3 --output .github/release-notes.md` | 生成 Release Notes（无 `OPENAI_API_KEY` 时确定性回退） |
-
-</details>
-
-<details>
-<summary><strong>环境变量与默认配置（Environment Variables）</strong></summary>
-
-`.env.example` 提供最小运行基线：
+### 默认环境变量（`.env.example`）
 
 | 变量名 | 默认值 | 说明 |
 | :--- | :--- | :--- |
@@ -228,25 +225,7 @@ python-template/
 </details>
 
 <details>
-<summary><strong>全量本地验证与发版流程（Verification & Release）</strong></summary>
-
-**全量本地验证（与 `.github/workflows/ci.yml` 对齐）：**
-
-```bash
-# 后端检查
-uv run ruff check src tests scripts
-uv run ruff format --check src tests scripts
-uv run mypy src
-uv run pytest
-
-# 前端检查
-pnpm --prefix frontend lint
-pnpm --prefix frontend typecheck
-pnpm --prefix frontend test
-pnpm --prefix frontend build
-```
-
-**推荐发版流程：**
+<summary><strong>推荐发版流程（Release Workflow）</strong></summary>
 
 ```bash
 python scripts/update_version.py --dry-run 0.2.4
@@ -268,5 +247,5 @@ git push origin v0.2.4
 ---
 
 <div align="center">
-  <sub>Released under the <a href="LICENSE">MIT License</a> &middot; Built by <a href="https://github.com/Tendo33">Tendo33</a></sub>
+  <sub>Released under the <a href="LICENSE">MIT License</a> &nbsp;·&nbsp; Built by <a href="https://github.com/Tendo33">Tendo33</a></sub>
 </div>
