@@ -21,10 +21,6 @@
   <a href="#命令与脚本">命令与脚本</a>
 </p>
 
-<br />
-
-<img src="docs/assets/showcase.webp" alt="python-template Showcase" width="100%" />
-
 </div>
 
 ---
