@@ -1,355 +1,272 @@
-# Python Template
-
-一个面向开发者的 Python 项目模板：后端基础设施、前端 starter、质量检查、发版脚本和 AI 协作规范都已经接好，适合直接起新仓库，而不是从空目录重新拼。
-
 <div align="center">
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![uv](https://img.shields.io/badge/uv-managed-4B5563?style=for-the-badge)](https://github.com/astral-sh/uv)
-[![Ruff](https://img.shields.io/badge/ruff-lint%20%26%20format-111827?style=for-the-badge)](https://github.com/astral-sh/ruff)
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-0F172A?style=for-the-badge)](#frontend)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+  <img alt="python-template" src="docs/assets/hero-light.svg" width="100%">
+</picture>
 
-[![Quick Start](https://img.shields.io/badge/Quick%20Start-5%20minutes-111827?style=for-the-badge)](#quick-start)
-[![Use This Template](https://img.shields.io/badge/Use%20This%20Template-Get%20Started-2563EB?style=for-the-badge)](#use-this-template)
-[![Project Structure](https://img.shields.io/badge/Project%20Structure-Overview-059669?style=for-the-badge)](#project-structure)
+<br/>
+
+<p><strong>面向工程实践的 Python 3.10+ 与 React 19 全栈项目模板：预置分层后端包、前端 Starter、静态检查、发版流水线与 AI 协作入口。</strong></p>
+
+<p>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.2.3-3776AB?style=flat-square&labelColor=18181B" alt="Version 0.2.3" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-27272A?style=flat-square&labelColor=18181B&logo=python&logoColor=E4E4E7" alt="Python 3.10+" /></a>
+  <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/Toolchain-uv%20%2B%20Ruff%20%2B%20mypy-27272A?style=flat-square&labelColor=18181B" alt="uv + Ruff + mypy" /></a>
+  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-27272A?style=flat-square&labelColor=18181B&logo=vite&logoColor=E4E4E7" alt="React 19 + Vite 8" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3F3F46?style=flat-square&labelColor=18181B" alt="MIT License" /></a>
+</p>
+
+<p>
+  <a href="#核心能力">核心能力</a> &nbsp;&middot;&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;&middot;&nbsp;
+  <a href="#架构设计">架构设计</a> &nbsp;&middot;&nbsp;
+  <a href="#派生指南">派生指南</a> &nbsp;&middot;&nbsp;
+  <a href="#参考手册">参考手册</a>
+</p>
 
 </div>
 
-## 目录
+---
 
-- [为什么用这个模板](#为什么用这个模板)
-- [截图预留](#截图预留)
-- [Quick Start](#quick-start)
-- [Use This Template](#use-this-template)
-- [Project Structure](#project-structure)
-- [Backend](#backend)
-- [Frontend](#frontend)
-- [Scripts](#scripts)
-- [Verification](#verification)
-- [Release](#release)
-- [License](#license)
+## 核心能力
 
-## 为什么用这个模板
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>01 · 分层 Python 包基线</h3>
+      <code>src/python_template/</code> 已按 <code>config</code>、<code>contracts</code>、<code>core</code>、<code>models</code>、<code>observability</code>、<code>utils</code> 划分清晰边界，内置 <code>pydantic-settings</code>、<code>loguru</code>、上下文管理与文件/JSON/日期工具，打包声明 <code>py.typed</code>。
+    </td>
+    <td width="50%" valign="top">
+      <h3>02 · 即用 React 19 前端 Starter</h3>
+      <code>frontend/</code> 基于 <code>pnpm</code>、React 19、TypeScript 5.9、Vite 8、Tailwind CSS v4 与 shadcn/ui 风格组件（含深浅色切换、OKLCH token 与 Vitest 测试初始化），无冗余业务代码。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>03 · 全链路质量门禁与 CI</h3>
+      后端以 <code>uv</code> 管理依赖，配置 <code>ruff</code>（lint + format）、<code>mypy</code>、<code>pytest</code>（含覆盖率与异步标记）；GitHub Actions 覆盖 Python 3.10–3.13 矩阵与前端 lint / typecheck / build。
+    </td>
+    <td width="50%" valign="top">
+      <h3>04 · 派生与发版自动化脚本</h3>
+      <code>scripts/</code> 提供一键改包名、前后端版本号同步、<code>pre-commit</code> 初始化、<code>vulture</code> 死代码扫描与 tag 驱动的 Release Notes 生成（支持 OpenAI 摘要与确定性回退）。
+    </td>
+  </tr>
+</table>
 
-这个仓库解决的不是“怎么再造一个模板”，而是“怎么把项目第 1 天到第 30 天最容易反复手工做的事情先准备好”。
+---
 
-- 后端基线已经就位：`uv`、`ruff`、`mypy`、`pytest`、`pydantic-settings`、`loguru`
-- 前端 starter 已经可运行：React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui 风格组件
-- 常见基础模块已经拆好：配置、日志、上下文、协议、模型、文件 / JSON / 日期工具
-- 维护动作脚本化：包名重命名、版本更新、pre-commit 安装、无用代码扫描、release notes 生成
+## 快速开始
 
-如果你想从一个尽量直接、尽量省心、又不会一上来就堆满过度抽象的仓库起步，这个模板就是为这种场景准备的。
-
-## 截图预留
-
-模板仓库默认保留展示位，后续可以直接替换成真实截图。
-
-### Screenshot 1: 项目首页 / 主界面
-
-推荐路径：`docs/assets/readme/screenshot-hero.png`
-
-### Screenshot 2: 后端或 CLI 运行效果
-
-推荐路径：`docs/assets/readme/screenshot-backend.png`
-
-### Screenshot 3: 前端页面或组件展示
-
-推荐路径：`docs/assets/readme/screenshot-frontend.png`
-
-### Screenshot 4: AI 协作或质量检查流程
-
-
-## Quick Start
-
-### 1. 克隆仓库
+### 1. 克隆并安装依赖
 
 ```bash
 git clone https://github.com/Tendo33/python-template.git
 cd python-template
-```
 
-### 2. 安装依赖
-
-```bash
 uv sync --all-extras
 pnpm --prefix frontend install
-```
-
-### 3. 初始化环境变量
-
-```bash
 cp .env.example .env
 ```
 
-当前默认环境变量只有最小基线：
-
-```env
-ENVIRONMENT=development
-LOG_LEVEL=INFO
-LOG_FILE=logs/app.log
-```
-
-### 4. 先跑一次检查
+### 2. 运行基线测试与前端开发服务
 
 ```bash
 uv run pytest
 pnpm --prefix frontend test
-```
-
-### 5. 启动前端开发环境
-
-```bash
 pnpm --prefix frontend dev
 ```
 
-如果你现在只想从后端代码开始扩展，到这一步就已经可以动手了。
-
-## Use This Template
-
-建议在项目刚创建时就把名字、版本和仓库信息换掉，不要等后面文件变多了再统一修。
-
-### 1. 基于模板创建新仓库
-
-GitHub 上可以直接点 `Use this template`。如果你是在本地复制：
-
-```bash
-git clone https://github.com/Tendo33/python-template.git my-new-project
-cd my-new-project
-```
-
-### 2. 第一时间改包名
-
-```bash
-python scripts/rename_package.py --dry-run my_new_project
-python scripts/rename_package.py my_new_project
-```
-
-脚本会同时处理：
-
-- `src/python_template/` 目录重命名
-- 文档、配置和前端文本文件中的模板名称替换
-- `frontend/package.json` 的 `name`
-- `frontend/index.html` 的 `<title>`
-
-### 3. 更新项目元信息
-
-至少检查这些位置：
-
-- `pyproject.toml` 的 `name`、`description`、`authors`、`urls`
-- `src/<your_package>/__init__.py` 的 `__version__`
-- `README.md` 的项目名、仓库链接、截图和示例命令
-
-### 4. 更新版本号
-
-```bash
-python scripts/update_version.py --dry-run 0.2.0
-python scripts/update_version.py 0.2.0
-```
-
-### 5. 打开提交前检查
-
-```bash
-python scripts/setup_pre_commit.py
-```
-
-## Project Structure
-
-```text
-python-template/
-├── src/python_template/          # Python 包主体
-│   ├── config/                   # Settings 与配置加载
-│   ├── contracts/                # Protocol 接口定义
-│   ├── core/                     # Context 等运行时基础设施
-│   ├── models/                   # Pydantic 基础模型与示例模型
-│   ├── observability/            # loguru 日志配置
-│   └── utils/                    # 文件 / JSON / 日期 / 通用工具
-├── tests/                        # Python 测试
-├── scripts/                      # 仓库维护脚本
-├── frontend/                     # React + Vite 前端 starter
-│   ├── src/app/                  # 当前页面入口
-│   ├── src/components/           # 共享组件与 ui primitives
-│   ├── src/styles/               # 全局样式与设计 token
-│   └── src/test/                 # 前端测试初始化
-├── .github/workflows/            # CI 与 release workflow
-├── pyproject.toml
-└── README.md
-```
-
-
-## Backend
-
-后端默认栈：
-
-- Python 3.10+
-- `uv`
-- `ruff`
-- `mypy`
-- `pytest`
-- `pydantic-settings`
-- `loguru`
-
-当前模板已经内置这些可直接复用的入口：
-
-- 配置：`python_template.config.settings`
-- 日志：`python_template.observability.log_config`
-- 公共工具：`python_template.utils`
-- 上下文：`python_template.core.context`
-- 协议接口：`python_template.contracts.protocols`
-- Pydantic 模型：`python_template.models`
-
-常见导入方式：
+### 3. 复用内置后端模块
 
 ```python
 from python_template.config.settings import get_settings
 from python_template.observability.log_config import get_logger, setup_logging
-from python_template.utils import (
-    read_json,
-    read_text_file,
-    write_json,
-    write_text_file,
-)
-```
+from python_template.utils import read_json, read_text_file, write_json, write_text_file
 
-日志最小示例：
-
-```python
-from python_template.observability.log_config import get_logger, setup_logging
-
-setup_logging(level="INFO", log_file="logs/app.log")
+settings = get_settings()
+setup_logging(level=settings.LOG_LEVEL, log_file=settings.LOG_FILE)
 logger = get_logger(__name__)
 logger.info("service started")
 ```
 
-## Frontend
+> [!TIP]
+> 在 GitHub 上点击 **Use this template** 创建新仓库后，建议在编写任何业务代码前先运行 `python scripts/rename_package.py --dry-run <your_package>`，一次性替换前后端包名与配置引用。
 
-前端固定基线：
+---
 
-- `pnpm`
-- React 19
-- TypeScript 5
-- Vite 8
-- Tailwind CSS v4
-- shadcn/ui 风格组件模式
-- Vitest + Testing Library
+## 架构设计
 
-当前 starter 的实际文件比较精简：
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#18181B', 'primaryTextColor': '#F4F4F5', 'primaryBorderColor': '#3F3F46', 'lineColor': '#71717A', 'secondaryColor': '#27272A', 'tertiaryColor': '#09090B', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
+flowchart LR
+    subgraph PY["src/python_template/"]
+        CFG["config · pydantic-settings"]
+        CORE["core · context & runtime"]
+        MOD["models · contracts · utils"]
+        OBS["observability · loguru"]
+    end
+
+    subgraph FE["frontend/"]
+        UI["React 19 + Vite 8 + Tailwind v4"]
+    end
+
+    subgraph OPS["Automation & Quality"]
+        SCR["scripts/ (rename · version · release)"]
+        CI[".github/workflows/ (ci.yml · release.yml)"]
+    end
+
+    CFG --> CORE
+    CORE --> MOD
+    CORE --> OBS
+    PY --> CI
+    FE --> CI
+    SCR --> PY
+    SCR --> FE
+
+    classDef surface fill:#18181B,stroke:#3F3F46,color:#F4F4F5,stroke-width:1.2px
+    classDef accent fill:#3776AB,stroke:#3776AB,color:#FFFFFF,stroke-width:1.2px
+    class CFG,MOD,OBS,UI,SCR,CI surface
+    class CORE accent
+```
+
+---
+
+## 派生指南
+
+基于本模板初始化新项目时，按以下顺序完成定制：
+
+1. **预览并重命名包名与项目标识**
+
+   ```bash
+   python scripts/rename_package.py --dry-run my_new_project
+   python scripts/rename_package.py my_new_project
+   ```
+
+   该脚本会重命名 `src/python_template/`，替换文本/配置/文档中的包名与项目名，并同步更新 `frontend/package.json` 的 `name` 与 `frontend/index.html` 的 `<title>`。
+
+2. **更新项目元信息与初始版本**
+
+   检查 `pyproject.toml` 中的 `description`、`authors`、`urls`，更新 `README.md` 仓库链接，然后同步版本号：
+
+   ```bash
+   python scripts/update_version.py --dry-run 0.1.0
+   python scripts/update_version.py 0.1.0
+   ```
+
+3. **启用本地提交前检查**
+
+   ```bash
+   python scripts/setup_pre_commit.py --all
+   ```
+
+4. **可选：为前端 UI 引入视觉规范**
+
+   如需统一后续 UI 风格，可从 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 选择预设（默认推荐 Linear 风格），在根目录运行 `npx getdesign@latest add linear.app` 生成 `DESIGN.md` 供 AI 助手遵循。
+
+> [!IMPORTANT]
+> 本仓库内置跨工具 AI 协作入口：[`AGENTS.md`](AGENTS.md) 定义目录分层、命令与派生规则，[`CLAUDE.md`](CLAUDE.md) 指向同一入口。如修改模板本身，请注意改动会外溢到未来派生项目，不要往模板中写入具体业务逻辑或密钥。
+
+---
+
+## 参考手册
+
+<details>
+<summary><strong>项目目录结构（Project Structure）</strong></summary>
 
 ```text
-frontend/src/
-├── app/App.tsx                  # 单页入口
-├── components/theme-toggle.tsx  # 深浅色切换
-├── components/ui/button.tsx     # Button primitive
-├── styles/globals.css           # OKLCH token + Tailwind theme bridge
-├── test/setup.ts                # Vitest setup
-└── main.tsx                     # 前端 bootstrap
+python-template/
+├── src/python_template/          # Python 包主体（含 py.typed）
+│   ├── config/                   # pydantic-settings 配置加载
+│   ├── contracts/                # Protocol 协议定义
+│   ├── core/                     # 运行时 context 基础设施
+│   ├── models/                   # Pydantic 基础模型与示例
+│   ├── observability/            # loguru 日志初始化
+│   └── utils/                    # common / date / decorator / file / json 工具
+├── tests/                        # pytest 测试套件
+├── scripts/                      # 派生、版本、质量与发版脚本
+├── frontend/                     # React 19 + TypeScript + Vite 8 + Tailwind v4
+│   ├── src/app/                  # 页面入口与 App.test.tsx
+│   ├── src/components/           # theme-toggle 与 ui/button.tsx
+│   ├── src/lib/                  # 样式合并等工具
+│   ├── src/styles/               # globals.css (OKLCH token)
+│   └── src/test/                 # Vitest 初始化
+├── .github/workflows/            # ci.yml（Python 3.10–3.13 + Frontend）与 release.yml
+├── AGENTS.md / CLAUDE.md         # AI 协作规范入口
+├── pyproject.toml                # Hatchling 构建、Ruff、Mypy、Pytest 配置
+└── .env.example                  # 默认环境变量模板
 ```
 
-当前页面包含：
+</details>
 
-- 吸顶头部
-- 品牌标题
-- 深浅色切换按钮
-- 居中的 hero 文案与 CTA
-- 简单页脚
+<details>
+<summary><strong>维护脚本参考（Scripts Reference）</strong></summary>
 
-如果要开始新的 UI 设计工作，先按下面流程准备风格输入：
-
-1. 先到 `https://github.com/VoltAgent/awesome-design-md` 选择一个设计风格起点。
-2. 如果没有更明确的参考，可以默认使用 Linear 风格。
-3. 在项目根目录运行 `npx getdesign@latest add linear.app`，安装对应的 `DESIGN.md`。
-4. 然后要求你的 AI assistant 在后续 UI 工作中使用项目根目录的 `DESIGN.md`。
-
-
-常用命令：
-
-```bash
-pnpm --prefix frontend dev
-pnpm --prefix frontend lint
-pnpm --prefix frontend typecheck
-pnpm --prefix frontend test
-pnpm --prefix frontend build
-```
-
-## Scripts
-
-| 脚本 | 用途 |
+| 脚本命令 | 用途 |
 | :--- | :--- |
-| `python scripts/rename_package.py --dry-run my_new_project` | 预览模板重命名结果 |
-| `python scripts/rename_package.py my_new_project` | 执行包名与项目名替换 |
-| `python scripts/update_version.py 0.2.3` | 同步更新后端 + 前端版本号 |
-| `python scripts/setup_pre_commit.py --all` | 安装、更新并测试 pre-commit hooks |
-| `python scripts/run_vulture.py --min-confidence 80` | 扫描可能未使用的 Python 代码 |
-| `python scripts/generate_release_notes.py --tag v0.2.1 --output .github/release-notes.md` | 生成 release notes |
+| `python scripts/rename_package.py --dry-run my_new_project` | 预览包名与项目名替换范围 |
+| `python scripts/rename_package.py my_new_project` | 执行 `src/` 重命名与前后端文本替换 |
+| `python scripts/update_version.py 0.2.3` | 同步更新后端与前端版本号 |
+| `python scripts/setup_pre_commit.py --all` | 安装、更新并校验 pre-commit hooks |
+| `python scripts/run_vulture.py --min-confidence 80` | 扫描疑似未使用的 Python 代码 |
+| `python scripts/generate_release_notes.py --tag v0.2.3 --output .github/release-notes.md` | 生成 Release Notes（无 `OPENAI_API_KEY` 时确定性回退） |
 
+</details>
 
-## Verification
+<details>
+<summary><strong>环境变量与默认配置（Environment Variables）</strong></summary>
 
-### 后端检查
+`.env.example` 提供最小运行基线：
+
+| 变量名 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `ENVIRONMENT` | `development` | 运行环境标识 |
+| `LOG_LEVEL` | `INFO` | `loguru` 日志级别 |
+| `LOG_FILE` | `logs/app.log` | 日志输出文件路径 |
+
+</details>
+
+<details>
+<summary><strong>全量本地验证与发版流程（Verification & Release）</strong></summary>
+
+**全量本地验证（与 `.github/workflows/ci.yml` 对齐）：**
 
 ```bash
+# 后端检查
 uv run ruff check src tests scripts
 uv run ruff format --check src tests scripts
 uv run mypy src
 uv run pytest
-```
 
-### 前端检查
-
-```bash
+# 前端检查
 pnpm --prefix frontend lint
 pnpm --prefix frontend typecheck
 pnpm --prefix frontend test
 pnpm --prefix frontend build
 ```
 
-### 本地全量检查
+**推荐发版流程：**
 
 ```bash
-uv run ruff check src tests scripts
-uv run ruff format --check src tests scripts
-uv run mypy src
-uv run pytest
-pnpm --prefix frontend lint
-pnpm --prefix frontend typecheck
-pnpm --prefix frontend test
-pnpm --prefix frontend build
-```
-
-
-
-
-文档入口：
-
-- [`AGENTS.md`](AGENTS.md)：跨工具 agent 入口，工作规则与验证要求
-- [`CLAUDE.md`](CLAUDE.md)：Claude Code 入口，指向 AGENTS.md
-- 本 README：安装、开发、验证与发版
-- 前端 UI 工作若项目根目录有 `DESIGN.md`，以它为视觉源
-
-## Release
-
-推荐发版流程：
-
-```bash
-python scripts/update_version.py --dry-run 0.2.3
-python scripts/update_version.py 0.2.3
+python scripts/update_version.py --dry-run 0.2.4
+python scripts/update_version.py 0.2.4
 uv run pytest
 pnpm --prefix frontend test
 uv build --out-dir /tmp/python-template-build --clear
 git add -A
-git commit -m "chore: release v0.2.3"
-git tag v0.2.3
+git commit -m "chore: release v0.2.4"
+git tag v0.2.4
 git push origin main
-git push origin v0.2.3
+git push origin v0.2.4
 ```
 
-推送 `v*` tag 后，`.github/workflows/release.yml` 会：
+推送 `v*` tag 后，[`.github/workflows/release.yml`](.github/workflows/release.yml) 会校验 tag 格式、运行 `scripts/generate_release_notes.py`（配置 `OPENAI_API_KEY` 时生成模型摘要，否则确定性回退）并创建或更新 GitHub Release。完整变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
-1. 校验 tag 格式
-2. 运行 `scripts/generate_release_notes.py`
-3. 创建或更新 GitHub Release
+</details>
 
-如果仓库配置了 `OPENAI_API_KEY`，release notes 会尝试调用模型生成摘要；如果没有，脚本会自动回退到确定性文本，不会阻塞发布。
+---
 
-## License
-
-MIT，见 `LICENSE`。
+<div align="center">
+  <sub>Released under the <a href="LICENSE">MIT License</a> &middot; Built by <a href="https://github.com/Tendo33">Tendo33</a></sub>
+</div>
