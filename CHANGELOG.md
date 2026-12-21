@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-21
+
+### Fixed
+- **Nested & Concurrent Context Scopes**: Preserved the outer registration when exiting nested or concurrent same-name scopes in `core/context`.
+- **Dependency & Security Updates**: Upgraded Python and pnpm lockfile dependencies to resolve security advisories and aligned pnpm 10 across CI and lockfiles.
+
+### Changed
+- **Release & Docs Hygiene**: Gated tag releases on the CI workflow with concurrency control, unified `AGENTS.md`/`CLAUDE.md` entrypoint rules, and refreshed README visuals.
+
 ## [0.2.3] - 2026-05-09
 
 ### Changed
@@ -75,7 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Pytest and coverage configuration
   - Pre-commit hooks configuration
 
-[Unreleased]: https://github.com/Tendo33/python-template/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/Tendo33/python-template/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/Tendo33/python-template/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/Tendo33/python-template/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/Tendo33/python-template/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Tendo33/python-template/compare/v0.2.0...v0.2.1
