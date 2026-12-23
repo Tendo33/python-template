@@ -8,7 +8,7 @@ Python 项目的脚手架模板，不是业务仓库。Python `>=3.10`，后端�
 
 - `src/python_template/`：包代码，按 `config/`、`contracts/`、`core/`、`models/`、`observability/`、`utils/` 分层。
 - `frontend/`：Vite + TypeScript，包管理用 pnpm。
-- `tests/`：`test_public_api.py`、`test_settings.py`、`test_context_scope.py`，以及 `agent_contracts/`、`template_flow/` 两组模板自身行为的用例（测试模板产物的形状，不要随意删）。
+- `tests/`：`test_public_api.py`、`test_settings.py`、`test_context_scope.py`。
 - `scripts/`：`rename_package.py`（派生时改包名）、`update_version.py`、`generate_release_notes.py`、`run_vulture.py`、`setup_pre_commit.py`。
 - `VERSION` 与 `CHANGELOG.md` 要和脚本改法保持一致。
 

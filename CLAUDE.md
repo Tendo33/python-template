@@ -1,3 +1,3 @@
 @AGENTS.md
 
-要点：这是脚手架，改它会外溢到已派生的项目；`tests/template_flow/` 与 `tests/agent_contracts/` 测的是模板产物的形状，不要当普通业务测试重构掉。
+要点：这是脚手架，改它会外溢到已派生的项目。
