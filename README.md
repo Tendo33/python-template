@@ -4,11 +4,11 @@
 
 <br />
 
-<h3>面向工程实践的 Python 3.10+ 与 React 19 全栈项目模板，开箱即用分层包架构、质量门禁与派生自动化。</h3>
+<h3>面向工程实践的 Python 3.11+ 与 React 19 全栈项目模板，开箱即用分层包架构、质量门禁与派生自动化。</h3>
 
 <p>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.2.4-3B82F6?style=flat&labelColor=0D1117" alt="Version 0.2.4" /></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-1F2937?style=flat&labelColor=0D1117&logo=python&logoColor=E5E7EB" alt="Python 3.10+" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-1F2937?style=flat&labelColor=0D1117&logo=python&logoColor=E5E7EB" alt="Python 3.11+" /></a>
   <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-1F2937?style=flat&labelColor=0D1117&logo=vite&logoColor=E5E7EB" alt="React 19 + Vite 8" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1F2937?style=flat&labelColor=0D1117" alt="MIT License" /></a>
 </p>
@@ -29,7 +29,7 @@
 
 - **分层 Python 包基线** — `src/python_template/` 按 `config`、`contracts`、`core`、`models`、`observability`、`utils` 划分清晰边界，内置 `pydantic-settings`、`loguru`、上下文管理与文件 / JSON / 日期工具，打包声明 `py.typed`。
 - **即用 React 19 前端 Starter** — `frontend/` 基于 `pnpm`、React 19、TypeScript 5.9、Vite 8、Tailwind CSS v4 与 shadcn/ui 风格组件，内置深浅色切换、OKLCH token 与 Vitest 测试初始化，无冗余业务代码。
-- **全链路质量门禁与 CI** — 后端以 `uv` 管理依赖，配置 `ruff`（lint + format）、`mypy` 与 `pytest`（含覆盖率与异步标记）；GitHub Actions 覆盖 Python 3.10–3.13 矩阵与前端 lint / typecheck / build。
+- **全链路质量门禁与 CI** — 后端以 `uv` 管理依赖，配置 `ruff`（lint + format）、`mypy` 与 `pytest`（含覆盖率与异步标记）；GitHub Actions 覆盖 Python 3.11–3.13 矩阵与前端 lint / typecheck / build。
 - **派生与发版自动化脚本** — `scripts/` 提供一键改包名、前后端版本号同步、`pre-commit` 初始化、`vulture` 死代码扫描与 tag 驱动的 Release Notes 生成（支持 OpenAI 摘要与确定性回退）。
 
 ---
@@ -204,7 +204,7 @@ python-template/
 │   ├── src/lib/                  # 样式合并等工具
 │   ├── src/styles/               # globals.css (OKLCH token)
 │   └── src/test/                 # Vitest 初始化
-├── .github/workflows/            # ci.yml（Python 3.10–3.13 + Frontend）与 release.yml
+├── .github/workflows/            # ci.yml（Python 3.11–3.13 + Frontend）与 release.yml
 ├── AGENTS.md / CLAUDE.md         # AI 协作规范入口
 ├── pyproject.toml                # Hatchling 构建、Ruff、Mypy、Pytest 配置
 └── .env.example                  # 默认环境变量模板
