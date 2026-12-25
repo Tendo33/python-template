@@ -7,7 +7,7 @@
 <h3>面向工程实践的 Python 3.11+ 与 React 19 全栈项目模板，开箱即用分层包架构、质量门禁与派生自动化。</h3>
 
 <p>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.2.4-3B82F6?style=flat&labelColor=0D1117" alt="Version 0.2.4" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Version-0.3.0-3B82F6?style=flat&labelColor=0D1117" alt="Version 0.3.0" /></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-1F2937?style=flat&labelColor=0D1117&logo=python&logoColor=E5E7EB" alt="Python 3.11+" /></a>
   <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-1F2937?style=flat&labelColor=0D1117&logo=vite&logoColor=E5E7EB" alt="React 19 + Vite 8" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1F2937?style=flat&labelColor=0D1117" alt="MIT License" /></a>
@@ -155,10 +155,10 @@ flowchart LR
 | :--- | :--- |
 | `python scripts/rename_package.py --dry-run my_new_project` | 预览包名与项目名替换范围 |
 | `python scripts/rename_package.py my_new_project` | 执行 `src/` 重命名与前后端文本替换 |
-| `python scripts/update_version.py 0.2.4` | 同步更新后端与前端版本号 |
+| `python scripts/update_version.py 0.3.0` | 同步更新后端与前端版本号 |
 | `python scripts/setup_pre_commit.py --all` | 安装、更新并校验 pre-commit hooks |
 | `python scripts/run_vulture.py --min-confidence 80` | 扫描疑似未使用的 Python 代码 |
-| `python scripts/generate_release_notes.py --tag v0.2.4 --output .github/release-notes.md` | 生成 Release Notes（无 `OPENAI_API_KEY` 时确定性回退） |
+| `python scripts/generate_release_notes.py --tag v0.3.0 --output .github/release-notes.md` | 生成 Release Notes（无 `OPENAI_API_KEY` 时确定性回退） |
 
 ### 全量本地验证
 
@@ -224,16 +224,16 @@ python-template/
 <summary><strong>推荐发版流程（Release Workflow）</strong></summary>
 
 ```bash
-python scripts/update_version.py --dry-run 0.2.4
-python scripts/update_version.py 0.2.4
+python scripts/update_version.py --dry-run 0.3.0
+python scripts/update_version.py 0.3.0
 uv run pytest
 pnpm --prefix frontend test
 uv build --out-dir /tmp/python-template-build --clear
 git add -A
-git commit -m "chore: release v0.2.4"
-git tag v0.2.4
+git commit -m "chore: release v0.3.0"
+git tag v0.3.0
 git push origin main
-git push origin v0.2.4
+git push origin v0.3.0
 ```
 
 推送 `v*` tag 后，[`.github/workflows/release.yml`](.github/workflows/release.yml) 会校验 tag 格式、运行 `scripts/generate_release_notes.py`（配置 `OPENAI_API_KEY` 时生成模型摘要，否则确定性回退）并创建或更新 GitHub Release。完整变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
